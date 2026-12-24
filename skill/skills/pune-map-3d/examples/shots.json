@@ -1,0 +1,10 @@
+{
+  "out": "pune-reel.mp4", "size": "1080x1920", "fps": 30,
+  "look": "real", "lang": "both", "hide": "shops", "credit": "bl", "fade": 0.4,
+  "shots": [
+    { "place": "shaniwar", "shot": "flyin", "dur": 5 },
+    { "place": "shaniwar", "shot": "travel", "to": "parvati", "dur": 6 },
+    { "place": "parvati", "shot": "orbit", "dur": 5, "look": "night" },
+    { "place": "parvati", "shot": "pullout", "dur": 5 }
+  ]
+}
