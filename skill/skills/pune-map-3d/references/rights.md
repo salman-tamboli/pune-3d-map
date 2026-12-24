@@ -5,7 +5,7 @@
 
 | Situation | What to do |
 |---|---|
-| Captions cover the credit | Move it with `--credit`, or show it in the end credits. A description-only credit is weaker; use it as an extra. |
+| Captions cover the credit | Use `--safe-bottom`, or move it with `--credit`, or show it in the end credits. A description-only credit is weaker; use it as an extra. |
 | `--look satellite` | Photos belong to Esri and its suppliers. Tell the user to check Esri's terms before monetised or paid use. Also credit `Esri, Maxar, Earthstar Geographics`. |
 | Business names on labels | Normal as map labels. Do not suggest that a business sponsors or endorses the video. `--hide shops` removes them. |
 | Property and real-estate videos | Do not present the map as proof of a building's height, boundary, view or distance. Heights are mostly estimated. |
