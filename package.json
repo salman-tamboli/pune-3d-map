@@ -1,0 +1,1 @@
+{ "name": "pune-3d-map", "version": "1.0.0", "private": true, "type": "module", "description": "Detailed 3D map of Pune for videos", "scripts": { "start": "node render/server.mjs 8080", "find": "node render/find.mjs", "render": "node render/render.mjs", "shots": "node render/shots.mjs" }, "engines": { "node": ">=18" } }
