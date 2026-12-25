@@ -1,0 +1,1 @@
+{ "name": "pune-3d-map", "owner": { "name": "Salman Tamboli" }, "plugins": [ { "name": "pune-map-3d", "source": "./skill", "description": "Any place in Pune as a realistic 3D map shot for videos" } ] }

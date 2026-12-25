@@ -1,18 +1,45 @@
 # Pune 3D Map
 
-![Mahatma Phule Mandai by day and Shaniwar Wada by night](preview/pune.jpg)
+**A free, detailed 3D map of Pune for your videos.** Fly to any place, from Shaniwar Wada to Hinjawadi, and save it as an MP4 or image.
 
-A detailed 3D map of Pune, drawn in code, for use in videos. Any place, any angle, any format.
+![Flying into Shaniwar Wada, circling Mahatma Phule Mandai, then Parvati and Shaniwar Wada at night](preview/demo.webp)
 
-## Use it
+### [Open the live map](https://salman-tamboli.github.io/pune-3d-map/)
 
-Studio (search, pick a look and a camera move, save a still or MP4):
+Nothing to install. Works best in Chrome or Edge on a computer.
+
+If it helps you, please **star the repo**: that is how other Pune creators find it.
+
+## What you get
+
+- **The whole city:** 747,000 real building outlines, roads, rivers, lakes and hills, from Pimpri-Chinchwad to Sinhagad and Hinjawadi to Kharadi
+- **About 30 landmarks in 3D:** Shaniwar Wada, Dagdusheth, Parvati, Mandai, Lal Mahal, Aga Khan Palace, Pune University, Sinhagad and more
+- **A living city:** yellow-black rickshaws, buses, two-wheelers and metro trains, all moving
+- **मराठी and English** names, with about 7,900 searchable places
+- **Nine camera moves:** fly in, orbit, push in, tilt up, glide, travel between two places, pull out, top view, still
+- **Ready for social media:** 9:16, 16:9 or 1:1, in day map, realistic or night looks
+
+## Can I use it in my videos?
+
+Yes, including monetised videos and client work. Keep the small credit line visible: `© OpenStreetMap contributors · Overture Maps`. It is already on every export.
+
+## Run it on your computer
 
 ```bash
-node render/server.mjs 8080
+git clone https://github.com/salman-tamboli/pune-3d-map
 ```
 
-Then open http://localhost:8080/ in Chrome or Edge.
+```bash
+cd pune-3d-map
+```
+
+```bash
+npm start
+```
+
+Then open http://localhost:8080/. You need [Node.js](https://nodejs.org) 18 or newer.
+
+## Render from the command line
 
 Run the commands from this folder. Command line (needs Node with Playwright's Chromium, and ffmpeg):
 
@@ -70,8 +97,24 @@ Sources: Overture Maps 2026-12-16 (OpenStreetMap, Google Open Buildings and Micr
 pip install duckdb shapely numpy tippecanoe mapbox-vector-tile
 ```
 
-`build/fetch.sh` downloads the raw data, `build/landmarks.py` makes the 3D landmarks (run first), `build/city.py` makes the layers (`ground`, `roads`, `trees` and `labels` can run together; `buildings` then `shadows`), and `build/tiles.sh` cuts the tiles. Landmarks, name corrections and key areas are plain lists at the top of those files. The atlas argument is the `assets/pune` folder of the pune-map-reel skill (landmarks, monuments, peths, chowks and bridges as GeoJSON).
+`build/fetch.sh` downloads the raw data, `build/landmarks.py` makes the 3D landmarks (run first), `build/city.py` makes the layers (`ground`, `roads`, `trees` and `labels` can run together; `buildings` then `shadows`), and `build/tiles.sh` cuts the tiles. Landmarks, name corrections and key areas are plain lists at the top of those files. The atlas argument is `build/atlas` (places from OpenStreetMap, ODbL).
 
-## Claude skill
+## Use it with Claude
 
-`skill/` holds the `pune-map-3d` skill, which finds places and renders shots from this map on request.
+In Claude Code, add the skill and then just ask, for example "Pune map 3d se Kothrud dikhao, 9:16".
+
+```
+/plugin marketplace add salman-tamboli/pune-3d-map
+```
+
+```
+/plugin install pune-map-3d@pune-3d-map
+```
+
+## Help improve it
+
+Wrong name, missing landmark, new idea? See [CONTRIBUTING.md](CONTRIBUTING.md). You do not need to code.
+
+## Licence
+
+Code: [MIT](LICENSE). Map data: [ODbL](data/LICENSE.md). Fonts: OFL. Made by [Salman Tamboli](https://github.com/salman-tamboli).

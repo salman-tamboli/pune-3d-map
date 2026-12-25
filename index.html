@@ -2,9 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pune map studio</title>
+<title>Pune 3D Map</title>
 <meta name="claude:search" content="A detailed 3D map of Pune for making videos. Search any area, chowk, temple, road or metro station, pick a look (map, real, night) and a camera move, then save a still or an MP4 in 9:16, 16:9 or 1:1. Full-screen map with real building footprints, 3D landmarks, moving traffic and Marathi and English labels.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free, detailed 3D map of Pune. Fly to any place and save a still or MP4 for your video.">
+<meta property="og:title" content="Pune 3D Map"><meta property="og:description" content="747,000 real buildings, 3D landmarks, moving rickshaws. Fly anywhere in Pune and save a video. Free and open source.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://salman-tamboli.github.io/pune-3d-map/"><meta property="og:image" content="https://salman-tamboli.github.io/pune-3d-map/preview/social.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="lib/maplibre-gl.css">
 <style>
 @font-face{font-family:Mukta;font-weight:500 600;src:url(fonts/mukta_Medium.ttf)}
@@ -59,7 +62,7 @@ main{position:relative;display:grid;place-items:center;overflow:hidden}
 </head>
 <body>
 <aside>
-  <header><h1>Pune map studio</h1><p>पुणे · any place, any angle, ready for video</p></header>
+  <header><h1>Pune 3D Map</h1><p>पुणे · any place, any angle, ready for video</p></header>
   <section>
     <h2><label for="q">Place</label></h2>
     <input id="q" type="search" autocomplete="off" placeholder="Shaniwar Wada, FC Road, कसबा पेठ">
@@ -80,6 +83,7 @@ main{position:relative;display:grid;place-items:center;overflow:hidden}
     <div id="bar" hidden><i></i></div><p id="msg" role="status"></p>
     <details id="cmdwrap"><summary>Same shot from the command line</summary><code id="cmd"></code><div class="row"><button class="go" id="copy">Copy command</button></div></details>
   </section>
+  <section><p style="margin:0;font-size:15px">Free and open source. <a href="https://github.com/salman-tamboli/pune-3d-map">Star it on GitHub</a>, or <a href="https://github.com/salman-tamboli/pune-3d-map/issues">report a wrong name</a>.</p></section>
 </aside>
 <main><div id="map"></div><div id="load"><b>पुणे</b><span id="loadmsg">Loading the map</span></div></main>
 <script src="lib/maplibre-gl.js"></script>
@@ -95,7 +99,7 @@ const FRAMES = { full:'Full', '9:16':'9:16', '16:9':'16:9', '1:1':'1:1' }, SIZE 
 const LAYERS = { icons:'Landmark names', areas:'Area names', streets:'Road names', shops:'Local places', buildings:'3D buildings', trees:'Trees', traffic:'Moving traffic', metro:'Metro lines', terrain:'Hills', focus:'Highlight ring' };
 let S = { place:'shaniwar', to:'parvati', look:'real', lang:'both', shot:'orbit', dur:6, zoom:0, bearing:24, frame:'9:16', off:[] };
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
-if (window.PUNE_PACKED) delete LOOKS.satellite;                         // the hosted copy cannot load outside images
+if (window.PUNE_PACKED || !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) delete LOOKS.satellite;   // Esri photos: own machine only
 if (!LOOKS[S.look]) S.look = 'real';
 let P, busy = false, stop = false, cur, to;
 const msg = t => $('msg').textContent = t, save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
